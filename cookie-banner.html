@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<title>Cookie Banner</title>
+<style>
+#cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    background: #ffffff;
+    color: #000;
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 15px;
+    z-index: 99999;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+#cookie-banner h4 {
+    margin-top: 0;
+}
+.cookie-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+.cookie-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.accept {
+    background-color: #4CAF50;
+    color: white;
+}
+.reject {
+    background-color: #f44336;
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<div id="cookie-banner">
+    <h4>Cookie-Einstellungen</h4>
+    <p>Wir verwenden Cookies, um unseren Service zu verbessern. Du kannst zustimmen oder ablehnen.</p>
+    <div class="cookie-buttons">
+        <button class="cookie-btn accept" onclick="acceptCookies()">Akzeptieren</button>
+        <button class="cookie-btn reject" onclick="rejectCookies()">Ablehnen</button>
+    </div>
+</div>
+
+<script>
+function acceptCookies() {
+    localStorage.setItem("cookieConsent", "accepted");
+    document.getElementById("cookie-banner").style.display = "none";
+}
+
+function rejectCookies() {
+    localStorage.setItem("cookieConsent", "rejected");
+    document.getElementById("cookie-banner").style.display = "none";
+}
+
+window.onload = function() {
+    const consent = localStorage.getItem("cookieConsent");
+    if (consent === "accepted" || consent === "rejected") {
+        document.getElementById("cookie-banner").style.display = "none";
+    }
+};
+</script>
+
+</body>
+</html>
